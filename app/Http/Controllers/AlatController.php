@@ -23,28 +23,30 @@ class AlatController extends Controller
     }
 
     public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'id_alat' => ['required', 'string', 'max:50', 'unique:alats,id_alat'],
-            'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'nama_alat' => ['required', 'string', 'max:150'],
-            'jenis' => ['required', 'string', 'max:100'],
-            'kondisi' => ['required', Rule::in(['Baik', 'Rusak Ringan', 'Rusak Berat'])],
-            'lokasi' => ['required', 'string', 'max:150'],
-        ]);
+{
+    $validated = $request->validate([
+        'id_alat'    => ['required', 'string', 'max:50', 'unique:alats,id_alat'],
+        'gambar'     => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        'nama_alat'  => ['required', 'string', 'max:150'],
+        'jenis'      => ['required', 'string', 'max:100'],
+        'kondisi'    => ['required', \Illuminate\Validation\Rule::in(['Baik', 'Rusak Ringan', 'Rusak Berat'])],
+        'lokasi'     => ['required', 'string', 'max:150'],
+        'harga'      => ['nullable', 'numeric', 'min:0'],
+        'stok'       => ['nullable', 'integer', 'min:0'],
+        'deskripsi'  => ['nullable', 'string', 'max:2000'],
+    ]);
 
-        $data = $validated;
+    $data = $validated;
 
-        if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')->store('gambar', 'public');
-        }
-
-        Alat::create($data);
-
-        return redirect()
-            ->route('alat.index')
-            ->with('success', 'Data peralatan berhasil ditambahkan.');
+    if ($request->hasFile('gambar')) {
+        $data['gambar'] = $request->file('gambar')->store('gambar', 'public');
     }
+
+    Alat::create($data);
+
+    return redirect()->route('alat.index')
+        ->with('success', 'Data peralatan berhasil ditambahkan.');
+}
 
     public function show(Alat $alat)
     {
@@ -57,39 +59,38 @@ class AlatController extends Controller
     }
 
     public function update(Request $request, Alat $alat)
-    {
-        $validated = $request->validate([
-            'id_alat' => [
-                'required',
-                'string',
-                'max:50',
-                Rule::unique('alats', 'id_alat')->ignore($alat->id),
-            ],
-            'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'nama_alat' => ['required', 'string', 'max:150'],
-            'jenis' => ['required', 'string', 'max:100'],
-            'kondisi' => ['required', Rule::in(['Baik', 'Rusak Ringan', 'Rusak Berat'])],
-            'lokasi' => ['required', 'string', 'max:150'],
-        ]);
+{
+    $validated = $request->validate([
+        'id_alat' => [
+            'required', 'string', 'max:50',
+            \Illuminate\Validation\Rule::unique('alats', 'id_alat')->ignore($alat->id),
+        ],
+        'gambar'    => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        'nama_alat' => ['required', 'string', 'max:150'],
+        'jenis'     => ['required', 'string', 'max:100'],
+        'kondisi'   => ['required', \Illuminate\Validation\Rule::in(['Baik', 'Rusak Ringan', 'Rusak Berat'])],
+        'lokasi'    => ['required', 'string', 'max:150'],
+        'harga'     => ['nullable', 'numeric', 'min:0'],
+        'stok'      => ['nullable', 'integer', 'min:0'],
+        'deskripsi' => ['nullable', 'string', 'max:2000'],
+    ]);
 
-        $data = $validated;
+    $data = $validated;
 
-        if ($request->hasFile('gambar')) {
-            if ($alat->gambar && Storage::disk('public')->exists($alat->gambar)) {
-                Storage::disk('public')->delete($alat->gambar);
-            }
-
-            $data['gambar'] = $request->file('gambar')->store('gambar', 'public');
-        } else {
-            unset($data['gambar']);
+    if ($request->hasFile('gambar')) {
+        if ($alat->gambar && \Illuminate\Support\Facades\Storage::disk('public')->exists($alat->gambar)) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($alat->gambar);
         }
-
-        $alat->update($data);
-
-        return redirect()
-            ->route('alat.index')
-            ->with('success', 'Data peralatan berhasil diperbarui.');
+        $data['gambar'] = $request->file('gambar')->store('gambar', 'public');
+    } else {
+        unset($data['gambar']);
     }
+
+    $alat->update($data);
+
+    return redirect()->route('alat.index')
+        ->with('success', 'Data peralatan berhasil diperbarui.');
+}
 
     public function destroy(Alat $alat)
     {

@@ -91,6 +91,37 @@
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Harga (Rp)</label>
+                    <input type="number" step="0.01" name="harga"
+                           class="form-control @error('harga') is-invalid @enderror"
+                           value="{{ old('harga', $alat->harga) }}" min="0"
+                           placeholder="Contoh: 4500000">
+                    @error('harga')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Stok</label>
+                    <input type="number" name="stok"
+                           class="form-control @error('stok') is-invalid @enderror"
+                           value="{{ old('stok', $alat->stok ?? 0) }}" min="0">
+                    @error('stok')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Deskripsi</label>
+                    <textarea name="deskripsi" rows="4"
+                              class="form-control @error('deskripsi') is-invalid @enderror"
+                              placeholder="Deskripsi singkat produk (opsional)">{{ old('deskripsi', $alat->deskripsi) }}</textarea>
+                    @error('deskripsi')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
             </div>
 
             <div class="mt-4 d-flex gap-2">

@@ -45,6 +45,24 @@
                         <td>{{ $alat->lokasi }}</td>
                     </tr>
                     <tr>
+                        <th>Harga</th>
+                        <td>
+                            @if($alat->harga)
+                                Rp {{ number_format($alat->harga, 0, ',', '.') }}
+                            @else
+                                <span class="text-muted">-</span>
+                            @endif
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Stok</th>
+                        <td>{{ $alat->stok ?? 0 }}</td>
+                    </tr>
+                    <tr>
+                        <th>Deskripsi</th>
+                        <td>{{ $alat->deskripsi ?? '-' }}</td>
+                    </tr>
+                    <tr>
                         <th>Dibuat</th>
                         <td>{{ $alat->created_at->format('d-m-Y H:i') }}</td>
                     </tr>

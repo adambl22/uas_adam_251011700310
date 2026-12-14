@@ -16,5 +16,8 @@ class Alat extends Model
         'jenis',
         'kondisi',
         'lokasi',
+        'harga',
+        'stok',
+        'deskripsi',
     ];
 }

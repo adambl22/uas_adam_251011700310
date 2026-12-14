@@ -35,6 +35,8 @@
                         <th>Nama Alat</th>
                         <th>Jenis</th>
                         <th>Kondisi</th>
+                        <th>Harga</th>
+                        <th>Stok</th>
                         <th>Lokasi</th>
                         <th>Aksi</th>
                     </tr>
@@ -45,10 +47,7 @@
                             <td>{{ $loop->iteration }}</td>
                             <td>
                                 @if($alat->gambar)
-                                    <img src="{{ asset('storage/' . $alat->gambar) }}"
-                                         width="70" height="50"
-                                         style="object-fit:cover"
-                                         class="rounded border">
+                                    <img src="{{ asset('storage/' . $alat->gambar) }}" width="70" height="50" style="object-fit:cover" class="rounded border">
                                 @else
                                     <span class="badge bg-secondary">No Image</span>
                                 @endif
@@ -67,17 +66,22 @@
                                 @endphp
                                 <span class="badge {{ $badge }}">{{ $alat->kondisi }}</span>
                             </td>
+                            <td>
+                                @if($alat->harga)
+                                    Rp {{ number_format($alat->harga, 0, ',', '.') }}
+                                @else
+                                    <span class="text-muted">-</span>
+                                @endif
+                            </td>
+                            <td>{{ $alat->stok ?? 0 }}</td>
                             <td>{{ $alat->lokasi }}</td>
                             <td>
                                 <div class="btn-group btn-group-sm">
                                     <a href="{{ route('alat.show', $alat) }}" class="btn btn-info text-white">Lihat</a>
                                     <a href="{{ route('alat.edit', $alat) }}" class="btn btn-warning">Edit</a>
-
-                                    <form action="{{ route('alat.destroy', $alat) }}" method="POST"
-                                          class="d-inline"
+                                    <form action="{{ route('alat.destroy', $alat) }}" method="POST" class="d-inline"
                                           onsubmit="return confirm('Hapus data {{ $alat->nama_alat }}?')">
-                                        @csrf
-                                        @method('DELETE')
+                                        @csrf @method('DELETE')
                                         <button class="btn btn-danger">Hapus</button>
                                     </form>
                                 </div>
@@ -85,9 +89,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="text-center text-muted">
-                                Belum ada data.
-                            </td>
+                            <td colspan="10" class="text-center text-muted">Belum ada data.</td>
                         </tr>
                     @endforelse
                 </tbody>
