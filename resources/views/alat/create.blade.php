@@ -1,0 +1,96 @@
+@extends('layouts.admin')
+
+@section('title', 'Tambah Alat')
+
+@section('content')
+<div class="card card-lab">
+    <div class="card-body p-4">
+        <h4 class="fw-bold mb-4">Tambah Data Peralatan</h4>
+
+        @if($errors->any())
+            <div class="alert alert-danger">
+                <ul class="mb-0">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form action="{{ route('alat.store') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">ID Alat</label>
+                    <input type="text" name="id_alat"
+                           class="form-control @error('id_alat') is-invalid @enderror"
+                           value="{{ old('id_alat') }}" required>
+                    @error('id_alat')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Gambar</label>
+                    <input type="file" name="gambar"
+                           class="form-control @error('gambar') is-invalid @enderror"
+                           accept="image/*">
+                    @error('gambar')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Nama Alat</label>
+                    <input type="text" name="nama_alat"
+                           class="form-control @error('nama_alat') is-invalid @enderror"
+                           value="{{ old('nama_alat') }}" required>
+                    @error('nama_alat')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Jenis</label>
+                    <input type="text" name="jenis"
+                           class="form-control @error('jenis') is-invalid @enderror"
+                           value="{{ old('jenis') }}" required>
+                    @error('jenis')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Kondisi</label>
+                    <select name="kondisi"
+                            class="form-select @error('kondisi') is-invalid @enderror" required>
+                        <option value="">-- Pilih Kondisi --</option>
+                        <option value="Baik" @selected(old('kondisi') === 'Baik')>Baik</option>
+                        <option value="Rusak Ringan" @selected(old('kondisi') === 'Rusak Ringan')>Rusak Ringan</option>
+                        <option value="Rusak Berat" @selected(old('kondisi') === 'Rusak Berat')>Rusak Berat</option>
+                    </select>
+                    @error('kondisi')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Lokasi</label>
+                    <input type="text" name="lokasi"
+                           class="form-control @error('lokasi') is-invalid @enderror"
+                           value="{{ old('lokasi') }}" required>
+                    @error('lokasi')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button class="btn btn-lab">Simpan</button>
+                <a href="{{ route('alat.index') }}" class="btn btn-secondary">Kembali</a>
+            </div>
+        </form>
+    </div>
+</div>
+@endsection
