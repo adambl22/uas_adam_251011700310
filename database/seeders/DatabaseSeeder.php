@@ -38,7 +38,6 @@ class DatabaseSeeder extends Seeder
                 'stok' => 12,
                 'deskripsi' => 'Mikroskop binokuler profesional dengan perbesaran 40x-1000x, cocok untuk laboratorium biologi sekolah hingga kampus.',
                 'gambar' => 'gambar/lab-001.jpg',
-                'gambar_url' => 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
             ],
             [
                 'id_alat' => 'LAB-002',
