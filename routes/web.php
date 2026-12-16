@@ -4,6 +4,23 @@ use App\Http\Controllers\AlatController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
+
+// ===== SERVING GAMBAR DARI VOLUME (PENGGANTI SYMLINK) =====
+Route::get('/storage/{path}', function ($path) {
+    // Cegah path traversal
+    if (str_contains($path, '..') || str_contains($path, '\\')) {
+        abort(404);
+    }
+
+    // Cek file di disk public -> storage/app/public
+    if (!Storage::disk('public')->exists($path)) {
+        abort(404);
+    }
+
+    // Kirim file dengan header MIME yang sesuai
+    return Storage::disk('public')->response($path);
+})->where('path', '.*')->name('storage.serve');
 
 // ===== PUBLIC =====
 Route::get('/',          [PublicController::class, 'home'])->name('public.home');

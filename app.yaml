@@ -4,7 +4,5 @@ package: .
 volumes:
   - name: storage-data
     mount: /app/storage/app/public
-cli_args:
-  - "/bin/sh"
-  - "start.sh"
 owner: adamburhan4
+app_id: da_Ko6IotJUqYbQ
