@@ -1,19 +1,13 @@
-[package]
-name = "adamburhan4/crud_uas_251011700310"
-version = "0.1.0"
-description = "Description for package crud_uas_251011700310"
+[dependencies]
+"php/php" = "=8.3.4"
 
-# See more keys and definitions at https://docs.wasmer.io/registry/manifest
-
-[[module]]
-name = "crud_uas_251011700310"
-source = "target/wasm32-wasi/release/crud_uas_251011700310.wasm"
-abi = "wasi"
-
-[module.interfaces]
-wasi = "0.1.0-unstable"
+[fs]
+"/app/" = "."
 
 [[command]]
-name = "crud_uas_251011700310"
-module = "crud_uas_251011700310"
+name = "run"
+module = "php/php:php"
 runner = "wasi"
+
+[command.annotations.wasi]
+main-args = ["-t", "/app/public", "-S", "localhost:8080"]

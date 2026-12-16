@@ -7,3 +7,4 @@ volumes:
 cli_args:
   - "/bin/sh"
   - "start.sh"
+owner: adamburhan4
