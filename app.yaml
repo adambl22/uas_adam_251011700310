@@ -1,16 +1,9 @@
 kind: wasmer.io/App.v0
-name: labmart # Sesuaikan dengan nama aplikasi Anda
+name: labmart
 package: .
-
-# Konfigurasi volume persisten untuk menyimpan gambar
 volumes:
   - name: storage-data
     mount: /app/storage/app/public
-
-# Perintah yang dijalankan otomatis saat aplikasi start
 cli_args:
-  - "php"
-  - "artisan"
-  - "storage:link"
-  - "--force" # Opsional, untuk menimpa symlink lama jika ada
-owner: adamburhan4
+  - "/bin/sh"
+  - "start.sh"
